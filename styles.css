@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.container {
+  color: #0c1618;
+  width: 100%;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #0c1618, #004643);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.to-do {
+  width: 100%;
+  max-width: 540px;
+  background: #faf4d3;
+  margin: 0 auto;
+  padding: 40px 30px 60px;
+  border-radius: 10px;
+  color: #0c1618;
+}
+
+.to-do h1 {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 30px;
+  background: #fcf9e9;
+  padding-left: 20px;
+  margin-bottom: 5px;
+}
+
+span#alert {
+  font-size: 12px;
+  color: red;
+  margin-left: 20px;
+}
+
+span#delete {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  font-size: 22px;
+  color: #555;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 25%;
+}
+
+ul span {
+  color: #949494;
+  margin-left: 25px;
+}
+
+span#delete:hover {
+  background-color: red;
+  cursor: pointer;
+  color: white;
+}
+
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+}
+
+button {
+  border: none;
+  outline: none;
+  background: #004643;
+  padding: 16px 50px;
+  color: #faf4d3;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 40px;
+}
+
+ul li {
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 12px 25px;
+  user-select: none;
+  position: relative;
+}
+
+.checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  transition: 0.2s;
+  cursor: pointer;
+  margin: 0 25px 0 0;
+  border-radius: 50%;
+  border: 1px solid #000;
+}
+
+.checkbox:checked {
+  background-color: #004643;
+  border-color: #004643;
+}
+
+li:has(input:checked) {
+  color: #555;
+  text-decoration: line-through;
+}
