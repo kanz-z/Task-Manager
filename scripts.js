@@ -1,18 +1,24 @@
 const inputan = document.getElementById("input-field");
 const task = document.getElementById("task-list");
+let alertos = document.getElementById("alert");
 
 function tambahTugas() {
-  if (inputan.value === "") {
-    let alert = document.getElementById("alert");
-    alert.innerText = "Input tidak boleh kosong!";
+  if (inputan.value.trim() === "") {
+    alertos.innerText = "Input tidak boleh kosong!";
   } else {
-    let li = document.createElement("li");
-    li.innerHTML = '<input type="checkbox" class="checkbox" />' + inputan.value;
+    alertos.innerText = "";
+    const li = document.createElement("li");
+    const kotak = document.createElement("input");
+    kotak.type = "checkbox";
+    kotak.className = "checkbox";
+    const teks = document.createElement("p");
+    teks.textContent = inputan.value;
+    teks.className = "list";
+    const hapus = document.createElement("span");
+    hapus.className = "delete";
+    hapus.innerText = "\u00d7";
+    li.append(kotak, teks, hapus);
     task.appendChild(li);
-    let span = document.createElement("span");
-    span.id = "delete";
-    span.innerHTML = "\u00d7";
-    li.appendChild(span);
   }
   inputan.value = "";
 }

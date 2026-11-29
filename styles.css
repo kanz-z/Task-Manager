@@ -47,7 +47,7 @@ span#alert {
   margin-left: 20px;
 }
 
-span#delete {
+span.delete {
   position: absolute;
   right: 0;
   top: 5px;
@@ -65,7 +65,7 @@ ul span {
   margin-left: 25px;
 }
 
-span#delete:hover {
+span.delete:hover {
   background-color: red;
   cursor: pointer;
   color: white;
@@ -96,6 +96,8 @@ ul li {
   padding: 12px 8px 12px 25px;
   user-select: none;
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .checkbox {
@@ -107,6 +109,8 @@ ul li {
   margin: 0 25px 0 0;
   border-radius: 50%;
   border: 1px solid #000;
+  flex: 0 0 20px;
+  padding: 0;
 }
 
 .checkbox:checked {
