@@ -1,6 +1,7 @@
 const inputan = document.getElementById("input-field");
 const task = document.getElementById("task-list");
 let alertos = document.getElementById("alert");
+const tambah_tugas = document.getElementById("tambahTugas");
 
 function tambahTugas() {
   if (inputan.value.trim() === "") {
@@ -27,4 +28,9 @@ task.addEventListener("click", function (e) {
   if (e.target.tagName === "SPAN") {
     e.target.parentElement.remove();
   }
+});
+
+tambah_tugas.addEventListener("click", tambahTugas);
+tambah_tugas.addEventListener("click", (event) => {
+  console.log(event);
 });

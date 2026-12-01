@@ -15,17 +15,20 @@
   align-items: center;
 }
 
-.to-do {
-  width: 100%;
+.card-todo {
+  display: flex;
+  width: min(100% - 2rem, 33.75rem);
   max-width: 540px;
   background: #faf4d3;
   margin: 0 auto;
-  padding: 40px 30px 60px;
-  border-radius: 10px;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border-radius: 0.625rem;
   color: #0c1618;
+  flex-direction: column;
+  max-height: 75dvh;
 }
 
-.to-do h1 {
+.card-todo h1 {
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
@@ -37,8 +40,8 @@
   justify-content: space-between;
   border-radius: 30px;
   background: #fcf9e9;
-  padding-left: 20px;
-  margin-bottom: 5px;
+  padding-left: 1rem;
+  margin-bottom: 1rem;
 }
 
 span#alert {
@@ -71,28 +74,33 @@ span.delete:hover {
   color: white;
 }
 
+span.delete {
+  margin-right: 0.5rem;
+}
+
 input {
   flex: 1;
   border: none;
   outline: none;
   background: transparent;
-  padding: 10px;
+  padding: 0.625rem;
+  min-width: 0;
 }
 
 button {
   border: none;
   outline: none;
   background: #004643;
-  padding: 16px 50px;
+  padding: 1rem 1.5rem;
   color: #faf4d3;
-  font-size: 16px;
+  font-size: 1rem;
   cursor: pointer;
   border-radius: 40px;
 }
 
 ul li {
   list-style: none;
-  font-size: 17px;
+  font-size: 1rem;
   padding: 12px 8px 12px 25px;
   user-select: none;
   position: relative;
@@ -106,7 +114,7 @@ ul li {
   height: 20px;
   transition: 0.2s;
   cursor: pointer;
-  margin: 0 25px 0 0;
+  margin: 0 1.5rem 0 0;
   border-radius: 50%;
   border: 1px solid #000;
   flex: 0 0 20px;
@@ -121,4 +129,17 @@ ul li {
 li:has(input:checked) {
   color: #555;
   text-decoration: line-through;
+}
+
+#task-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media screen and (max-width: 414px) {
+  .card-todo {
+    height: 75dvh;
+    width: 80%;
+  }
 }
